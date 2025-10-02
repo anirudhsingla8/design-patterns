@@ -1,0 +1,64 @@
+# Spring Boot Application Configuration
+# This file configures the Java Spring Boot Learning application
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: java-spring-boot-learning
+  
+  # H2 Database Configuration (for demonstration)
+  datasource:
+    url: jdbc:h2:mem:learningdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # H2 Console (for database inspection)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Logging Configuration
+logging:
+  level:
+    com.learning: DEBUG
+    org.springframework: INFO
+    org.hibernate: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Application Information
+info:
+  app:
+    name: Java Spring Boot Learning
+    description: A comprehensive application demonstrating OOP concepts and Design Patterns
+    version: 1.0.0
+    author: Learning Project
+  patterns:
+    implemented:
+      - Singleton
+      - Factory
+      - Strategy
+      - Observer
+      - Builder
+  oop-concepts:
+    demonstrated:
+      - Encapsulation
+      - Inheritance
+      - Polymorphism
+      - Abstraction

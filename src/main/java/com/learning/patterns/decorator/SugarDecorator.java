@@ -1,0 +1,21 @@
+package com.learning.patterns.decorator;
+
+/**
+ * Concrete Decorator - Adds sugar to coffee
+ */
+public class SugarDecorator extends CoffeeDecorator {
+    
+    public SugarDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return decoratedCoffee.getDescription() + ", Sugar";
+    }
+    
+    @Override
+    public double getCost() {
+        return decoratedCoffee.getCost() + 0.20; // Sugar costs $0.20 extra
+    }
+}
